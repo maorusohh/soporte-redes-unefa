@@ -1,3 +1,4 @@
+
 """Implementación PostgreSQL del repositorio de autenticación AUTH-P0."""
 
 from __future__ import annotations
@@ -23,21 +24,29 @@ class PostgresAuthRepository:
 
     def __init__(self, conninfo: str | None = None) -> None:
         self._conninfo = conninfo or os.getenv("DATABASE_URL")
+        if not self._conninfo and not (
+            os.getenv("PGDATABASE") and os.getenv("PGUSER")
+        ):
+            raise RuntimeError(
+                "Configura DATABASE_URL o PGDATABASE/PGUSER antes de iniciar PostgreSQL."
+            )
 
     def _connect(self):
         if self._conninfo:
             return psycopg.connect(
                 self._conninfo,
                 row_factory=dict_row,
+                connect_timeout=5,
             )
 
         return psycopg.connect(
-            host=os.getenv("PGHOST", "localhost"),
+            host=os.getenv("PGHOST", "127.0.0.1"),
             port=int(os.getenv("PGPORT", "5432")),
-            dbname=os.getenv("PGDATABASE", "soporte_redes_auth"),
-            user=os.getenv("PGUSER", "postgres"),
+            dbname=os.environ["PGDATABASE"],
+            user=os.environ["PGUSER"],
             password=os.getenv("PGPASSWORD"),
             row_factory=dict_row,
+            connect_timeout=5,
         )
 
     @staticmethod
@@ -261,7 +270,7 @@ class PostgresAuthRepository:
                     """
                     SELECT id
                     FROM users
-                    WHERE email = %s
+                    WHERE email = %s AND active = TRUE
                     FOR UPDATE
                     """,
                     (normalized_email,),

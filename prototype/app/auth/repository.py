@@ -1,7 +1,8 @@
-﻿"""Contrato de persistencia AUTH-P0; pendiente de implementaci├│n PostgreSQL.
 
-La API nunca accede directamente a SQL. La implementaci├│n de este protocolo
-deber├í usar transacciones para cambios de contrase├▒a y consumo de reset.
+"""Contrato de persistencia AUTH-P0; pendiente de implementación PostgreSQL.
+
+La API nunca accede directamente a SQL. La implementación de este protocolo
+deberá usar transacciones para cambios de contraseña y consumo de reset.
 """
 from __future__ import annotations
 
@@ -30,11 +31,11 @@ class AuthSession:
 
 
 class DuplicateEmailError(Exception):
-    """Se intent├│ crear una cuenta con email normalizado existente."""
+    """Se intentó crear una cuenta con email normalizado existente."""
 
 
 class AuthRepository(Protocol):
-    """Backend persistente ├║nico; en producci├│n debe ser PostgreSQL."""
+    """Backend persistente único; en producción debe ser PostgreSQL."""
 
     def find_user_by_email(self, email: str) -> AuthAccount | None: ...
     def find_user_by_id(self, user_id: UUID) -> AuthAccount | None: ...
@@ -61,5 +62,5 @@ class AuthRepository(Protocol):
     def consume_reset_and_change_password(
         self, email: str, token_digest: str, new_password_hash: str, now: datetime
     ) -> bool:
-        """Una sola transacci├│n: consumir token, cambiar clave, revocar sesiones."""
+        """Una sola transacción: consumir token, cambiar clave, revocar sesiones."""
         ...

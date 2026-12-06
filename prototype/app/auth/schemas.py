@@ -1,7 +1,8 @@
-﻿"""Contratos de datos de autenticaci├│n, sin acceso a infraestructura.
 
-La estructura HTTP est├í propuesta en docs/10-CONTRATO-INTEGRACION-AUTH.md;
-los endpoints reales a├║n no est├ín implementados.
+"""Contratos de datos de autenticación, sin acceso a infraestructura.
+
+La estructura HTTP está propuesta en docs/10-CONTRATO-INTEGRACION-AUTH.md;
+los endpoints reales aún no están implementados.
 """
 from __future__ import annotations
 
